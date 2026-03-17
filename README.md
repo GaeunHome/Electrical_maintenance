@@ -2,8 +2,6 @@
 
 [![C](https://img.shields.io/badge/C-Language-A8B9CC)](https://en.wikipedia.org/wiki/C_(programming_language))
 
-111學年度第1學期 [MA109A]「計算機概論」 - 40423「電力維修（二）」
-
 ## 題目描述
 
 一個村莊遭受颱風襲擊。因為所有線路都被吹斷，所有用戶都陷於停電的狀況。
@@ -139,14 +137,6 @@ while there is any power-failure house f
 0 0 0 0 0 0 0 0
 0 0 0 0 0 0 0 0
 ```
-
-## 技術資訊
-
-| 項目 | 說明 |
-|------|------|
-| **語言** | C |
-| **課程** | 計算機概論 (MA109A) |
-| **學期** | 111學年度第1學期 |
 
 ## 專案結構
 
