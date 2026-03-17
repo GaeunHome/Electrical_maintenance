@@ -1,16 +1,22 @@
 # 電力維修
 
+[![C](https://img.shields.io/badge/C-Language-A8B9CC)](https://en.wikipedia.org/wiki/C_(programming_language))
+
+111學年度第1學期 [MA109A]「計算機概論」 - 40423「電力維修（二）」
+
+## 題目描述
+
 一個村莊遭受颱風襲擊。因為所有線路都被吹斷，所有用戶都陷於停電的狀況。
 
 假設電力公司決定**根據用戶住家離變電設施的距離，由近到遠做維修**。請撰寫一個程式，根據輸入的村莊大小，變電設施以及用戶的位置，**輸出電力公司最後維修後的村莊電力狀況**。
 
-### 名詞定義
+## 名詞定義
 
 **附近**：以住家為中心，其上、下、左、右兩格範圍，共24格之內。如下圖：
 
-<img src="img/img1.jpg" width="500" alt="" />
+<img src="img/vicinity.jpg" width="350" alt="附近範圍示意圖" />
 
-### 維修順序說明
+## 維修順序說明
 
 1. 第一階段先維修變電設施附近的住家。
 2. 接下來利用所有已經有電的住家為標準，維修其他所有在有電住家附近，但還是停電的住家。
@@ -25,18 +31,18 @@
 - `1`：代表有電的住家
 - `9`：代表停電的住家
 
-### 輸入格式
+## 輸入格式
 
 - 第一行是兩個整數 `N, M`。代表村莊大小範圍。`N` 和 `M` 都不會超過 10。
 - 第二行是兩個整數 `a, b`，代表變電所在村莊內的位置。
 - 第三行以下有最多 `Z` 行，每行兩個數值。代表村莊內所有住家位置。`Z` 小於等於 50。
 
-### 輸出格式
+## 輸出格式
 
 - 第一行是有多少房子尚未恢復供電。
 - 接下來 `N` 行，每行 `M` 個數字。代表維修後狀況。兩兩數字之間有一個空格，但最後一個數字後面不可以有空格。
 
-### Hint
+## 提示
 
 不知如何完成此作業者可參考以下作法：
 
@@ -45,7 +51,7 @@
 
 上述方式，主迴圈虛擬碼(pseudo code)如下：
 
-```plaintext
+```text
 while there is any power-failure house f
 {
     findHousetoRepair <- false
@@ -67,30 +73,32 @@ while there is any power-failure house f
 }
 ```
 
-### Input Example 1
+## 範例
+
+### 輸入範例 1
 
 假設村莊大小 `7x7`，變電所位於 `(2,2)`。村莊內有 2 個住家，位置 `(3,4)`，`(4,5)`。則初始地圖是：
 
-<img src="/img/img2.jpg" width="500" alt="Average Pooling" />
+<img src="img/example1_init.jpg" width="350" alt="範例 1 初始地圖" />
 
 上例輸入是：
 
-```plaintext
+```text
 7 7
 2 2
 3 4
 4 5
 ```
 
-### Output Example 1
+### 輸出範例 1
 
 上面輸入中，`(3,4)` 的住家位於變電所附近，且 `(4,5)` 在 `(3,4)` 附近。因此所有房子最後都會恢復供電。維修完畢後的地圖是：
 
-<img src="/img/img4.jpg" width="500" alt="Average Pooling" />
+<img src="img/example1_result.jpg" width="350" alt="範例 1 維修後地圖" />
 
 輸出為：
 
-```plaintext
+```text
 0
 0 0 0 0 0 0 0
 0 0 0 0 0 0 0
@@ -101,15 +109,15 @@ while there is any power-failure house f
 0 0 0 0 0 0 0
 ```
 
-### Input Example 2
+### 輸入範例 2
 
 假設村莊大小 `6x8`，變電所位於 `(0,1)`。村莊內有 4 個住家，位置 `(0,2)`，`(2,2)`，`(3,7)`，`(1,5)`。則初始地圖是：
 
-<img src="/img/img44.jpg" width="500" alt="Average Pooling" />
+<img src="img/example2_init.jpg" width="350" alt="範例 2 初始地圖" />
 
 輸入為：
 
-```plaintext
+```text
 6 8
 0 0
 1 1
@@ -118,11 +126,11 @@ while there is any power-failure house f
 1 5
 ```
 
-### Output Example 2
+### 輸出範例 2
 
 上面輸入中，只有 `(1,1)` 和 `(3,2)` 的住家位於變電所附近，或是因為附近有維修完畢的住家而在維修範圍內。位置 `(3,7)` 和 `(1,5)` 的住家不在維修範圍內。輸出是：
 
-```plaintext
+```text
 2
 2 0 0 0 0 0 0 0
 0 1 0 0 0 9 0 0
@@ -130,4 +138,32 @@ while there is any power-failure house f
 0 0 1 0 0 0 0 9
 0 0 0 0 0 0 0 0
 0 0 0 0 0 0 0 0
+```
+
+## 技術資訊
+
+| 項目 | 說明 |
+|------|------|
+| **語言** | C |
+| **課程** | 計算機概論 (MA109A) |
+| **學期** | 111學年度第1學期 |
+
+## 專案結構
+
+```
+Electrical_maintenance/
+├── electrical_maintenance.c    # 主程式
+├── img/                        # 題目說明圖片
+│   ├── vicinity.jpg            # 附近範圍示意圖
+│   ├── example1_init.jpg       # 範例 1 初始地圖
+│   ├── example1_result.jpg     # 範例 1 維修後地圖
+│   └── example2_init.jpg       # 範例 2 初始地圖
+└── README.md
+```
+
+## 編譯與執行
+
+```bash
+gcc -o electrical_maintenance electrical_maintenance.c
+./electrical_maintenance
 ```
