@@ -12,7 +12,7 @@
 
 **附近**：以住家為中心，其上、下、左、右兩格範圍，共24格之內。如下圖：
 
-<img src="img/vicinity.jpg" width="350" alt="附近範圍示意圖" />
+<img src="docs/images/vicinity.jpg" width="350" alt="附近範圍示意圖" />
 
 ## 維修順序說明
 
@@ -22,7 +22,7 @@
    - 不再有住家停電
    - 不再有任何住家可以用此方式獲得維修服務
 
-在圖上會有三種點：
+在圖上會有四種點：
 
 - `0`：代表空格
 - `2`：代表變電所。村莊內只有一個變電所。
@@ -77,7 +77,7 @@ while there is any power-failure house f
 
 假設村莊大小 `7x7`，變電所位於 `(2,2)`。村莊內有 2 個住家，位置 `(3,4)`，`(4,5)`。則初始地圖是：
 
-<img src="img/example1_init.jpg" width="350" alt="範例 1 初始地圖" />
+<img src="docs/images/example1_init.jpg" width="350" alt="範例 1 初始地圖" />
 
 上例輸入是：
 
@@ -92,7 +92,7 @@ while there is any power-failure house f
 
 上面輸入中，`(3,4)` 的住家位於變電所附近，且 `(4,5)` 在 `(3,4)` 附近。因此所有房子最後都會恢復供電。維修完畢後的地圖是：
 
-<img src="img/example1_result.jpg" width="350" alt="範例 1 維修後地圖" />
+<img src="docs/images/example1_result.jpg" width="350" alt="範例 1 維修後地圖" />
 
 輸出為：
 
@@ -109,9 +109,9 @@ while there is any power-failure house f
 
 ### 輸入範例 2
 
-假設村莊大小 `6x8`，變電所位於 `(0,1)`。村莊內有 4 個住家，位置 `(0,2)`，`(2,2)`，`(3,7)`，`(1,5)`。則初始地圖是：
+假設村莊大小 `6x8`，變電所位於 `(0,0)`。村莊內有 4 個住家，位置 `(1,1)`，`(3,2)`，`(3,7)`，`(1,5)`。則初始地圖是：
 
-<img src="img/example2_init.jpg" width="350" alt="範例 2 初始地圖" />
+<img src="docs/images/example2_init.jpg" width="350" alt="範例 2 初始地圖" />
 
 輸入為：
 
@@ -142,18 +142,24 @@ while there is any power-failure house f
 
 ```
 Electrical_maintenance/
-├── electrical_maintenance.c    # 主程式
-├── img/                        # 題目說明圖片
-│   ├── vicinity.jpg            # 附近範圍示意圖
-│   ├── example1_init.jpg       # 範例 1 初始地圖
-│   ├── example1_result.jpg     # 範例 1 維修後地圖
-│   └── example2_init.jpg       # 範例 2 初始地圖
+├── src/
+│   └── electrical_maintenance.c    # 主程式
+├── docs/
+│   └── images/                     # 題目說明圖片
+│       ├── vicinity.jpg            # 附近範圍示意圖
+│       ├── example1_init.jpg       # 範例 1 初始地圖
+│       ├── example1_result.jpg     # 範例 1 維修後地圖
+│       └── example2_init.jpg       # 範例 2 初始地圖
+├── .gitignore
 └── README.md
 ```
 
 ## 編譯與執行
 
 ```bash
-gcc -o electrical_maintenance electrical_maintenance.c
-./electrical_maintenance
+mkdir -p build
+gcc -o build/electrical_maintenance src/electrical_maintenance.c
+./build/electrical_maintenance
 ```
+
+程式會讀到 EOF 才結束：手動輸入時，最後在新的一行按 `Ctrl+D`（Windows 按 `Ctrl+Z` 再按 Enter）。也可以把輸入存成檔案，用 `./build/electrical_maintenance < input.txt` 執行。

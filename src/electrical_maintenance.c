@@ -25,7 +25,7 @@ int main()
                 {
                     int k = a + dx;
                     int l = b + dy;
-                    if( x==k && y==l && k>=0 && k<m && l>=0 && l<n )
+                    if( x==k && y==l && k>=0 && k<n && l>=0 && l<m )
                     {
                         range[x][y]=1;
                     }
@@ -47,7 +47,7 @@ int main()
                             {
                                 int k = i + dx;
                                 int l = j + dy;
-                                if( range[k][l]==1 && k>=0 && k<m && l>=0 && l<n )
+                                if( k>=0 && k<n && l>=0 && l<m && range[k][l]==1 )
                                 {
                                     range[i][j]=1;
                                 }
