@@ -13,31 +13,21 @@ int main()
     scanf("%d%d", &n, &m);
     scanf("%d%d", &a, &b);
     range[a][b]=2;
-    //確認可維修位置
+    //讀入所有住家，先標為停電
     while(scanf("%d%d", &x, &y)!=EOF)
     {
         range[x][y]=9;
-        for(int dx=-2; dx<=2; dx++)
-        {
-            for(int dy=-2; dy<=2; dy++)
-            {
-                if(!(dx==0 && dy==0))
-                {
-                    int k = a + dx;
-                    int l = b + dy;
-                    if( x==k && y==l && k>=0 && k<n && l>=0 && l<m )
-                    {
-                        range[x][y]=1;
-                    }
-                }
-            }
-        }
-        //確認住家附近有無維修好的
+    }
+    //反覆掃描地圖，直到沒有住家可以維修
+    bool repaired=true;
+    while(repaired)
+    {
+        repaired=false;
         for(int i=0; i<n; i++)
         {
             for(int j=0; j<m; j++)
             {
-                if(range[i][j]!=0)
+                if(range[i][j]==9)
                 {
                     for(int dx=-2; dx<=2; dx++)
                     {
@@ -47,9 +37,10 @@ int main()
                             {
                                 int k = i + dx;
                                 int l = j + dy;
-                                if( k>=0 && k<n && l>=0 && l<m && range[k][l]==1 )
+                                if( k>=0 && k<n && l>=0 && l<m && (range[k][l]==1 || range[k][l]==2) )
                                 {
                                     range[i][j]=1;
+                                    repaired=true;
                                 }
                             }
                         }
@@ -68,7 +59,6 @@ int main()
             }
         }
     }
-    range[a][b]=2;
     // 輸出村莊現況
     printf("%d\n", total);
     for(int i=0; i<n; i++)
