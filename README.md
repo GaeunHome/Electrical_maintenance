@@ -12,7 +12,7 @@
 
 **附近**：以住家為中心，其上、下、左、右兩格範圍，共24格之內。如下圖：
 
-<img src="docs/images/vicinity.png" width="350" alt="附近範圍示意圖" />
+<img src="docs/images/vicinity.jpg" width="350" alt="附近範圍示意圖" />
 
 ## 維修順序說明
 
@@ -77,7 +77,7 @@ while there is any power-failure house f
 
 假設村莊大小 `7x7`，變電所位於 `(2,2)`。村莊內有 2 個住家，位置 `(3,4)`，`(4,5)`。則初始地圖是：
 
-<img src="docs/images/example1_init.png" width="350" alt="範例 1 初始地圖" />
+<img src="docs/images/example1_init.jpg" width="350" alt="範例 1 初始地圖" />
 
 上例輸入是：
 
@@ -92,7 +92,7 @@ while there is any power-failure house f
 
 上面輸入中，`(3,4)` 的住家位於變電所附近，且 `(4,5)` 在 `(3,4)` 附近。因此所有房子最後都會恢復供電。維修完畢後的地圖是：
 
-<img src="docs/images/example1_result.png" width="350" alt="範例 1 維修後地圖" />
+<img src="docs/images/example1_result.jpg" width="350" alt="範例 1 維修後地圖" />
 
 輸出為：
 
@@ -111,7 +111,7 @@ while there is any power-failure house f
 
 假設村莊大小 `6x8`，變電所位於 `(0,0)`。村莊內有 4 個住家，位置 `(1,1)`，`(3,2)`，`(3,7)`，`(1,5)`。則初始地圖是：
 
-<img src="docs/images/example2_init.png" width="350" alt="範例 2 初始地圖" />
+<img src="docs/images/example2_init.jpg" width="350" alt="範例 2 初始地圖" />
 
 輸入為：
 
@@ -140,10 +140,10 @@ while there is any power-failure house f
 
 ## 解題思路
 
-1. 以二維陣列表示村莊，變電所標為 `2`，讀入所有住家，先標為 `9`（停電）。
-2. 讀完所有住家後，掃過整張地圖：停電的住家若附近（以住家為中心的 5x5 範圍內）有變電所或有電的住家，就標為 `1`（有電）。
-3. 反覆掃描地圖，直到某一次掃完都沒有修好任何住家為止，讓電力由近到遠擴散。
-4. 統計仍為 `9` 的住家數，連同維修後的地圖一起輸出（數字之間以空白分隔，行尾不留空白）。
+1. 以二維陣列表示村莊，變電所標為 `2`，讀入的住家先標為 `9`（停電）。
+2. 住家若位於變電所附近（以變電所為中心的 5x5 範圍內），標為 `1`（有電）。
+3. 每讀入一戶住家，就掃過整張地圖，凡是附近有已供電住家的位置都設為有電，讓電力由近到遠擴散。
+4. 輸入結束後，統計仍為 `9` 的住家數，連同維修後的地圖一起輸出（數字之間以空白分隔，行尾不留空白）。
 
 ## 專案結構
 
@@ -153,10 +153,10 @@ Electrical_maintenance/
 │   └── electrical_maintenance.c    # 主程式
 ├── docs/
 │   └── images/                     # 題目說明圖片
-│       ├── vicinity.png            # 附近範圍示意圖
-│       ├── example1_init.png       # 範例 1 初始地圖
-│       ├── example1_result.png     # 範例 1 維修後地圖
-│       └── example2_init.png       # 範例 2 初始地圖
+│       ├── vicinity.jpg            # 附近範圍示意圖
+│       ├── example1_init.jpg       # 範例 1 初始地圖
+│       ├── example1_result.jpg     # 範例 1 維修後地圖
+│       └── example2_init.jpg       # 範例 2 初始地圖
 ├── .gitignore
 └── README.md
 ```
